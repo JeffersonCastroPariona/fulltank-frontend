@@ -162,7 +162,8 @@ export class TankScene {
 
   private readonly tick = (now: number): void => {
     this.frame = 0;
-    const dt = this.last ? Math.min(0.25, (now - this.last) / 1000) : 1 / 60;
+    // Con dt = 0, alpha = 0/0 = NaN y el líquido desaparece para siempre.
+    const dt = this.last ? Math.min(0.25, Math.max(0.001, (now - this.last) / 1000)) : 1 / 60;
     this.last = now;
 
     this.turn(dt);
@@ -184,7 +185,8 @@ export class TankScene {
 
     const busy = this.dragging || this.resetting || tinting || pouring || this.sim.mean !== this.sim.target
       || Math.abs(this.omega) > 0.004 || this.sim.activity > 0.006;
-    if (busy && this.visible) this.frame = requestAnimationFrame(this.tick);
+    // `onLevel` puede disparar la detección de cambios y un `wake()` dentro de este cuadro: no abrir un segundo bucle.
+    if (busy && this.visible && !this.frame) this.frame = requestAnimationFrame(this.tick);
   };
 
   /** Giro del camión: arrastre directo, inercia al soltar y regreso amortiguado a la vista inicial. */
