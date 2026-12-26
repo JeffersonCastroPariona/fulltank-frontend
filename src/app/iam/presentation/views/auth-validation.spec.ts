@@ -28,7 +28,7 @@ async function setup(component: typeof Login | typeof Register) {
   return { fixture, form, iam, response };
 }
 
-const valid = { username: 'buyer@example.com', password: 'Password123', confirmPassword: 'Password123', name: 'Company', ruc: '20123456789', address: 'Address', phone: '+51 987-654-321', sector: 'Industry' };
+const valid = { username: 'buyer@example.com', password: 'Password123', confirmPassword: 'Password123', name: 'Company', ruc: '20123456786', address: 'Address', phone: '+51 987-654-321', sector: 'Industry' };
 
 describe('authentication form validation', () => {
   afterEach(() => history.replaceState(null, ''));

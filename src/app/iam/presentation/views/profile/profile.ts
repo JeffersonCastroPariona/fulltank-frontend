@@ -1,3 +1,4 @@
+import { ValidRucDirective } from '../../../../shared/presentation/validators/ruc.validator';
 import { Component, DestroyRef, ElementRef, TemplateRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -19,7 +20,7 @@ import { FUEL_TYPES } from '../../../../inventory/domain/model/fuel-product.enti
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [DatePipe, MatDialogModule, MatSelectModule, FormsModule, TranslatePipe, MatButton, MatFormField, MatInput, MatLabel, MatError, MatHint, MatIcon, MatTabsModule],
+  imports: [ValidRucDirective, DatePipe, MatDialogModule, MatSelectModule, FormsModule, TranslatePipe, MatButton, MatFormField, MatInput, MatLabel, MatError, MatHint, MatIcon, MatTabsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })

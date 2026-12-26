@@ -5,11 +5,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IamStore, SignInAfterSignUpError } from '../../../application/iam.store';
 import { displayAuthError } from '../../../infrastructure/auth-error';
+import { ValidRucDirective } from '../../../../shared/presentation/validators/ruc.validator';
 import { FUEL_TYPES } from '../../../../inventory/domain/model/fuel-product.entity';
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink, TranslatePipe],
+  imports: [FormsModule, RouterLink, TranslatePipe, ValidRucDirective],
   templateUrl: './register.html',
 })
 export class Register {

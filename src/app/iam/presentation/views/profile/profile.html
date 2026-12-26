@@ -33,8 +33,8 @@
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>{{ 'auth.ruc' | translate }}</mat-label>
-            <input matInput name="ruc" #ruc="ngModel" [(ngModel)]="buyer.ruc" required pattern="[0-9]{11}" inputmode="numeric" maxlength="11">
-            @if (ruc.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
+            <input matInput name="ruc" #ruc="ngModel" [(ngModel)]="buyer.ruc" required pattern="[0-9]{11}" appValidRuc inputmode="numeric" maxlength="11">
+            @if (ruc.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else if (ruc.errors?.['rucCheckDigit']) { <mat-error>{{ 'auth.validation.ruc-check-digit' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>{{ 'auth.sector' | translate }}</mat-label>
@@ -64,8 +64,8 @@
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>{{ 'auth.ruc' | translate }}</mat-label>
-            <input matInput name="ruc" #ruc="ngModel" [(ngModel)]="provider.ruc" required pattern="[0-9]{11}" inputmode="numeric" maxlength="11">
-            @if (ruc.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
+            <input matInput name="ruc" #ruc="ngModel" [(ngModel)]="provider.ruc" required pattern="[0-9]{11}" appValidRuc inputmode="numeric" maxlength="11">
+            @if (ruc.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else if (ruc.errors?.['rucCheckDigit']) { <mat-error>{{ 'auth.validation.ruc-check-digit' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
           </mat-form-field>
           <mat-form-field appearance="outline">
             <mat-label>{{ 'auth.phone' | translate }}</mat-label>
@@ -107,8 +107,8 @@
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'onboarding.ruc' | translate }}</mat-label>
-              <input matInput name="ruc" #onboardingRucField="ngModel" [(ngModel)]="onboardingRuc" required pattern="[0-9]{11}" inputmode="numeric" maxlength="11" [disabled]="onboarding() || onboardingRefreshing() || onboardingRefreshError()" autocomplete="off">
-              @if (onboardingRucField.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
+              <input matInput name="ruc" #onboardingRucField="ngModel" [(ngModel)]="onboardingRuc" required pattern="[0-9]{11}" appValidRuc inputmode="numeric" maxlength="11" [disabled]="onboarding() || onboardingRefreshing() || onboardingRefreshError()" autocomplete="off">
+              @if (onboardingRucField.errors?.['pattern']) { <mat-error>{{ 'profile.ruc-invalid' | translate }}</mat-error> } @else if (onboardingRucField.errors?.['rucCheckDigit']) { <mat-error>{{ 'auth.validation.ruc-check-digit' | translate }}</mat-error> } @else { <mat-error>{{ 'validation.required' | translate }}</mat-error> }
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'onboarding.type' | translate }}</mat-label>

@@ -7,7 +7,7 @@ import { IamStore } from '../../../application/iam.store';
 import { IamApi } from '../../../infrastructure/iam-api';
 import { Profile } from './profile';
 
-const company = { id: 11, name: 'ACME', ruc: '20123456789', sector: 'Industry', address: 'Address', contactEmail: 'acme@example.com', phone: '987654321' };
+const company = { id: 11, name: 'ACME', ruc: '20123456786', sector: 'Industry', address: 'Address', contactEmail: 'acme@example.com', phone: '987654321' };
 const organization = { id: 5, name: 'ACME', type: 'CUSTOMER', role: 'OWNER' };
 
 async function setup(tab: 'company' | 'organizations') {
@@ -83,9 +83,9 @@ describe('Profile forms', () => {
     expect(api.onboardOrganization).not.toHaveBeenCalled();
     expect(element.querySelector('#onboardingForm')!.textContent).toContain('profile.ruc-invalid');
     expect(document.activeElement).toBe(element.querySelector('#onboardingForm [name="ruc"]'));
-    await type('#onboardingForm [name="ruc"]', '20123456789');
+    await type('#onboardingForm [name="ruc"]', '20123456786');
     await click('#onboardingForm button[type="submit"]');
-    expect(api.onboardOrganization).toHaveBeenCalledWith('New org', '20123456789', 'CUSTOMER');
+    expect(api.onboardOrganization).toHaveBeenCalledWith('New org', '20123456786', 'CUSTOMER');
   });
 
   it('invite member: submitting with errors shows the messages and does not call the service', async () => {
